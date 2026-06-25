@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorPrimary"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/toolbar"
+        android:layout_above="@+id/backButton">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <EditText
+                android:id="@+id/vehiclePrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Vehicle Price"
+                android:inputType="numberDecimal"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"/>
+
+            <EditText
+                android:id="@+id/downPayment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Down Payment"
+                android:inputType="numberDecimal"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"/>
+
+            <EditText
+                android:id="@+id/interestRate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Interest Rate (%)"
+                android:inputType="numberDecimal"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"/>
+
+            <EditText
+                android:id="@+id/loanPeriod"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Loan Period (years)"
+                android:inputType="number"
+                android:fontFamily="sans-serif-condensed"
+                android:gravity="center"/>
+
+            <Button
+                android:id="@+id/calculateButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calculate"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"/>
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:stretchColumns="1">
+
+                <TableRow>
+                    <TextView
+                        android:text="Loan Amount:"
+                        android:padding="8dp"
+                        android:fontFamily="sans-serif-condensed-medium"/>
+                    <TextView
+                        android:id="@+id/loanAmount"
+                        android:padding="8dp"
+                        android:gravity="center"
+                        android:fontFamily="sans-serif-condensed"/>
+                </TableRow>
+
+                <TableRow>
+                    <TextView
+                        android:text="Total Interest:"
+                        android:padding="8dp"
+                        android:fontFamily="sans-serif-condensed-medium"/>
+                    <TextView
+                        android:id="@+id/totalInterest"
+                        android:padding="8dp"
+                        android:gravity="center"
+                        android:fontFamily="sans-serif-condensed"/>
+                </TableRow>
+
+                <TableRow>
+                    <TextView
+                        android:text="Monthly Payment:"
+                        android:padding="8dp"
+                        android:fontFamily="sans-serif-condensed-medium"/>
+                    <TextView
+                        android:id="@+id/monthlyPayment"
+                        android:padding="8dp"
+                        android:gravity="center"
+                        android:fontFamily="sans-serif-condensed"/>
+                </TableRow>
+
+                <TableRow>
+                    <TextView
+                        android:text="Total Payment:"
+                        android:padding="8dp"
+                        android:fontFamily="sans-serif-condensed-medium"/>
+                    <TextView
+                        android:id="@+id/totalPayment"
+                        android:padding="8dp"
+                        android:gravity="center"
+                        android:fontFamily="sans-serif-condensed"/>
+                </TableRow>
+            </TableLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/backButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="32dp"
+        android:text="Back to Home" />
+
+</RelativeLayout>
